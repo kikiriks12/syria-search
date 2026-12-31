@@ -1,0 +1,18 @@
+AGGIORNARE SYRIA SEARCH
+======================
+
+Prima volta:
+1. Metti questa cartella dove vuoi sul PC (per esempio sul Desktop).
+   Non spostarla dopo, o dovrai riscegliere la cartella.
+2. Doppio click su Aggiorna-Syria.bat
+3. Scegli la cartella dove hai caricato l'estensione in Chrome
+   (quella con manifest.json dentro). La scelta viene salvata.
+
+Ogni volta dopo:
+1. Doppio click su Aggiorna-Syria.bat
+2. Apri chrome://extensions e premi ricarica sull'estensione.
+
+Fatto. Niente zip da scaricare e scompattare a mano.
+
+Se cambi cartella all'estensione: cancella config.txt in questa
+cartella e rilancia Aggiorna-Syria.bat, ti richiede la cartella.

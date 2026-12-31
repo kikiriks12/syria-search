@@ -1,0 +1,494 @@
+:root {
+  --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --text-color: #ffffff;
+}
+
+body.theme-sunset { --bg-gradient: linear-gradient(135deg, #2b1055, #753a88, #ff6e7f); }
+body.theme-ocean { --bg-gradient: linear-gradient(135deg, #000428, #004e92); }
+body.theme-minimal { --bg-gradient: linear-gradient(135deg, #1e1e24, #2b2b36); }
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease;
+}
+
+.background-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.3);
+  z-index: -1;
+}
+
+.container {
+  width: 100%;
+  max-width: 680px;
+  padding: 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.clock {
+  font-size: 5rem;
+  font-weight: 700;
+  letter-spacing: -2px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.greeting {
+  font-size: 1.8rem;
+  font-weight: 400;
+  opacity: 0.9;
+}
+
+/* --- SUPER BOTTONE GEMINI --- */
+.gemini-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: linear-gradient(90deg, #fbbc04, #ea4335, #4285f4, #34a853, #fbbc04);
+  background-size: 200% auto;
+  color: white;
+  text-decoration: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding: 0.8rem 2.2rem;
+  border-radius: 30px;
+  box-shadow: 0 4px 15px rgba(66, 133, 244, 0.4);
+  transition: all 0.3s ease;
+  animation: shine 3s infinite linear;
+  margin-bottom: 0.5rem;
+}
+
+.gemini-btn svg { width: 24px; height: 24px; fill: white; }
+.gemini-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(66, 133, 244, 0.6); }
+
+@keyframes shine {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Barra di ricerca */
+.search-box {
+  width: 100%; position: relative;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 30px; overflow: hidden;
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+}
+.search-box input {
+  width: 100%; padding: 16px 104px 16px 24px; font-size: 1.1rem;
+  border: none; outline: none; background: transparent; color: white;
+  box-sizing: border-box;
+}
+.search-box input::placeholder { color: rgba(255, 255, 255, 0.6); }
+
+
+/* Scorciatoie */
+.shortcuts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  width: 100%;
+}
+
+.shortcut-item, .add-shortcut-btn {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  width: 90px;
+  height: 90px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: white;
+  transition: transform 0.2s, background 0.2s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.shortcut-item:hover, .add-shortcut-btn:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Logo sito web */
+.shortcut-item img {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+/* Testo sito web */
+.shortcut-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+  width: 100%;
+  padding: 0 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.add-shortcut-btn {
+  border: 1px dashed rgba(255, 255, 255, 0.5);
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.add-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.delete-shortcut {
+  position: absolute;
+  top: -8px; right: -8px;
+  background: #ff4d4d; color: white;
+  border: none; border-radius: 50%;
+  width: 22px; height: 22px;
+  font-size: 12px; font-weight: bold;
+  cursor: pointer;
+  display: none;
+  z-index: 10;
+}
+.shortcut-item:hover .delete-shortcut { display: block; }
+
+/* Note */
+.notes-card { width: 100%; }
+.notes-card textarea {
+  width: 100%; height: 100px; padding: 1rem; border-radius: 16px;
+  border: 1px solid var(--glass-border); background: var(--glass-bg);
+  backdrop-filter: blur(10px); color: white; font-size: 0.95rem;
+  resize: none; outline: none;
+}
+
+/* Modale */
+.modal {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.6); display: flex; justify-content: center;
+  align-items: center; z-index: 100;
+}
+.modal.hidden { display: none; }
+.modal-content {
+  background: rgba(30, 30, 40, 0.95); padding: 2rem; border-radius: 16px;
+  border: 1px solid var(--glass-border); width: 300px; display: flex;
+  flex-direction: column; gap: 1rem;
+}
+.modal-content input {
+  padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.3); color: white; width: 100%;
+}
+.modal-actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
+.modal-actions button {
+  padding: 0.5rem 1rem; border-radius: 8px; border: none; cursor: pointer; font-weight: bold;
+}
+.btn-primary { background: #4facfe; color: black; }
+.btn-secondary { background: #555; color: white; }
+
+/* Pannello Impostazioni */
+.settings-btn {
+  position: fixed; bottom: 20px; right: 20px;
+  width: 46px; height: 46px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px); color: rgba(255,255,255,0.92);
+  border-radius: 50%; cursor: pointer; transition: transform 0.3s;
+}
+.settings-btn svg, .lens-search-btn svg {
+  width: 21px; height: 21px; display: block; pointer-events: none;
+  fill: none; stroke: currentColor; stroke-width: 1.7;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.settings-btn:hover { transform: rotate(45deg); }
+.settings-panel {
+  position: fixed; bottom: 75px; right: 20px; width: 280px;
+  background: rgba(20, 20, 30, 0.9); backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border); border-radius: 16px;
+  padding: 1.2rem; display: flex; flex-direction: column; gap: 0.8rem;
+}
+.settings-panel.hidden { display: none; }
+.settings-panel input, .settings-panel select {
+  width: 100%; padding: 0.5rem; margin-top: 0.3rem; border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2); background: rgba(0,0,0,0.3); color: white;
+}
+.settings-panel option { background: #222; }
+/* Cronologia sfondi */
+.bg-history-wrap { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 0.7rem; }
+.bg-history-title { font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; }
+.bg-history { display: flex; flex-direction: column; gap: 0.45rem; max-height: 220px; overflow-y: auto; }
+.bg-history-empty { font-size: 0.78rem; opacity: 0.65; line-height: 1.35; }
+.bg-history-item {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px; padding: 0.35rem 0.45rem;
+}
+.bg-history-item.active { border-color: #4facfe; background: rgba(79,172,254,0.15); }
+.bg-history-item img {
+  width: 52px; height: 34px; object-fit: cover; border-radius: 6px; cursor: pointer; flex: none;
+}
+.bg-history-name {
+  flex: 1; min-width: 0; font-size: 0.82rem; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.bg-history-btn {
+  flex: none; width: 26px; height: 26px; border: none; border-radius: 50%;
+  background: rgba(255,255,255,0.14); color: white; cursor: pointer; font-size: 0.8rem;
+}
+.bg-history-btn:hover { background: rgba(255,255,255,0.28); }
+.bg-history-btn.delete:hover { background: #ff4d4d; }
+.settings-panel { max-height: calc(100vh - 100px); overflow-y: auto; }
+
+/* Collage sfondi: immagine intera, colori espansi sfumati dietro */
+.collage-bg {
+  position: fixed; inset: 0; z-index: -2; display: none;
+}
+.collage-bg.on { display: grid; }
+.collage-cell { position: relative; overflow: hidden; }
+.collage-cell .fill {
+  position: absolute; inset: -40px;
+  background-size: cover; background-position: center;
+  filter: blur(35px) saturate(1.3); transform: scale(1.2);
+}
+.collage-cell .img {
+  position: absolute; inset: 0;
+  background-size: contain; background-position: center; background-repeat: no-repeat;
+}
+/* Scelta utente: cover = tutto schermo senza bordi sfumati */
+.collage-bg.fit-cover .collage-cell .fill { display: none; }
+.collage-bg.fit-cover .collage-cell .img { background-size: cover; }
+/* contain = immagine intera, colori espansi sfumati dietro */
+.collage-bg.fit-contain .collage-cell .img { background-size: contain; }
+
+/* Bottone Muse con mascotte animata */
+.muse-btn {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25);
+  backdrop-filter: blur(12px); color: white; text-decoration: none;
+  font-size: 1.2rem; font-weight: bold; padding: 0.55rem 2rem 0.55rem 0.7rem;
+  border-radius: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.35);
+  transition: transform 0.2s ease; margin-bottom: 0.5rem;
+}
+.muse-btn:hover { transform: scale(1.05); }
+.muse-mascot {
+  width: 48px; height: 48px; object-fit: contain;
+}
+.muse-btn .muse-mascot-pc { display: none; }
+.muse-btn:hover .muse-mascot { display: none; }
+.muse-btn:hover .muse-mascot-pc { display: block; }
+@keyframes syria-bob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+/* Suggerimenti ricerca: trasparenti, sfumati sullo sfondo */
+.search-suggestions {
+  position: absolute; top: 100%; left: -1px; right: -1px; z-index: 50;
+  text-align: left; padding: 6px 0 10px;
+  background: rgba(30, 25, 40, 0.42);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,0.22); border-top: none;
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+}
+.search-suggestions.hidden { display: none; }
+.suggestion-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 18px; color: rgba(255,255,255,0.92);
+  font-size: 1rem; cursor: pointer;
+}
+.suggestion-item:hover, .suggestion-item.active { background: rgba(255,255,255,0.14); }
+.suggestion-icon { opacity: 0.65; font-size: 0.9rem; flex: none; }
+
+.search-box.open { border-radius: 30px 30px 0 0; overflow: visible; }
+.search-wrap { width: 100%; position: relative; }
+/* Link rapido: linguetta di cartella che nasce dalla barra.
+   Fianco sinistro unico e dritto (linguetta e barra allineate a sinistra,
+   angolo arrotondato solo in alto alla linguetta), nessun overlap e
+   nessuna linea orizzontale tra linguetta e barra: la linguetta appoggia
+   esattamente sul bordo superiore della barra, il bordo superiore della
+   barra sotto la linguetta sparisce e viene ridisegnato solo dal raccordo
+   in poi (::before), mentre a destra la linguetta scende e si raccorda
+   alla barra con una curva concava (::after, fillet). */
+.search-wrap:has(.search-link-hint:not(.hidden)) .search-box {
+  overflow: visible;
+  border-top-color: transparent;
+  border-top-left-radius: 0;
+}
+/* Bordo superiore della barra dal raccordo in poi + fianco destro */
+.search-wrap:has(.search-link-hint:not(.hidden)) .search-box::before {
+  content: ''; position: absolute; z-index: 54; pointer-events: none;
+  top: -1px; bottom: -1px; right: -1px;
+  left: calc(var(--hint-w, 180px) + 15px);
+  border-top: 1px solid rgba(255,255,255,0.22);
+  border-right: 1px solid rgba(255,255,255,0.22);
+  border-radius: 0 30px 30px 0;
+}
+.search-wrap:has(.search-link-hint:not(.hidden)) .search-box.open::before {
+  border-bottom-right-radius: 0;
+}
+.search-link-hint {
+  position: absolute; bottom: 100%; left: 0; z-index: 60;
+  background-color: rgba(255,255,255,0.128);
+  /* Fianchi: sinistro dritto fino alla barra, destro solo fino al raccordo */
+  background-image:
+    linear-gradient(rgba(255,255,255,0.22), rgba(255,255,255,0.22)),
+    linear-gradient(rgba(255,255,255,0.22), rgba(255,255,255,0.22));
+  background-repeat: no-repeat;
+  background-position: left 16px, right 16px;
+  background-size: 1px calc(100% - 16px), 1px calc(100% - 32px);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  color: white; text-decoration: none;
+  font-size: 0.85rem; padding: 9px 16px 11px;
+  border-radius: 16px 16px 0 0;
+  white-space: nowrap;
+}
+/* Bordo superiore della linguetta con i due angoli arrotondati */
+.search-link-hint::before {
+  content: ''; position: absolute; pointer-events: none;
+  top: 0; left: 0; right: 0; height: 16px;
+  border-top: 1px solid rgba(255,255,255,0.22);
+  border-left: 1px solid rgba(255,255,255,0.22);
+  border-right: 1px solid rgba(255,255,255,0.22);
+  border-radius: 16px 16px 0 0;
+}
+/* Raccordo concavo: la linguetta si allarga fluidamente nella barra */
+.search-link-hint::after {
+  content: ''; position: absolute; pointer-events: none;
+  left: 100%; bottom: 0; width: 16px; height: 16px;
+  background: radial-gradient(circle at top right,
+    transparent 14.5px,
+    rgba(255,255,255,0.22) 14.5px, rgba(255,255,255,0.22) 15.5px,
+    rgba(255,255,255,0.128) 15.5px);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+}
+.search-link-hint.hidden { display: none; }
+.search-link-hint:hover, .search-link-hint.active { background-color: rgba(255,255,255,0.24); }
+
+/* Apertura suggerimenti con transizione dolce, barra ferma */
+.search-suggestions {
+  opacity: 0; transform: translateY(-8px); pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+.search-suggestions:not(.hidden) {
+  opacity: 1; transform: translateY(0); pointer-events: auto;
+}
+.search-box { transition: border-radius 0.22s ease; }
+
+/* Quando i suggerimenti sono aperti, il resto sparisce */
+.shortcuts-grid, .notes-card { transition: opacity 0.22s ease; }
+body.searching .shortcuts-grid, body.searching .notes-card {
+  opacity: 0; pointer-events: none;
+}
+
+/* Animazione apertura suggerimenti: da sopra a sotto, a cascata */
+@keyframes suggestion-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.search-suggestions:not(.hidden) .suggestion-item {
+  animation: suggestion-in 0.28s ease both;
+}
+.search-suggestions:not(.hidden) .suggestion-item:nth-child(1) { animation-delay: 0.02s; }
+.search-suggestions:not(.hidden) .suggestion-item:nth-child(2) { animation-delay: 0.05s; }
+.search-suggestions:not(.hidden) .suggestion-item:nth-child(3) { animation-delay: 0.08s; }
+.search-suggestions:not(.hidden) .suggestion-item:nth-child(4) { animation-delay: 0.11s; }
+.search-suggestions:not(.hidden) .suggestion-item:nth-child(5) { animation-delay: 0.14s; }
+.search-suggestions:not(.hidden) .suggestion-item:nth-child(6) { animation-delay: 0.17s; }
+.search-suggestions:not(.hidden) .suggestion-item:nth-child(7) { animation-delay: 0.20s; }
+.search-suggestions:not(.hidden) .suggestion-item:nth-child(8) { animation-delay: 0.23s; }
+
+/* Logo M Muse a destra nella barra, senza sfondo */
+.muse-search-btn {
+  position: absolute; right: 10px; top: 26px; transform: translateY(-50%);
+  width: 38px; height: 38px; border-radius: 50%;
+  background: transparent; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; z-index: 55;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.muse-search-btn:hover, .muse-search-btn.active {
+  background: rgba(255,255,255,0.22); transform: translateY(-50%) scale(1.08);
+}
+.muse-m-img {
+  width: 30px; height: auto; display: block; pointer-events: none;
+}
+
+/* Cronologia ricerche: ✕ singola voce + Cancella cronologia */
+.suggestion-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.suggestion-delete {
+  flex: none; width: 26px; height: 26px; border: none; border-radius: 50%;
+  background: transparent; color: rgba(255,255,255,0.75); cursor: pointer;
+  font-size: 0.85rem; line-height: 1;
+}
+.suggestion-delete:hover { background: #ff4d4d; color: white; }
+.suggestions-clear {
+  display: block; width: calc(100% - 24px); margin: 8px 12px 4px;
+  padding: 9px 12px; border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 18px; background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.92); font-size: 0.92rem; cursor: pointer;
+  animation: suggestion-in 0.28s ease both; animation-delay: 0.26s;
+}
+.suggestions-clear:hover { background: rgba(255,77,77,0.35); }
+
+/* Syria Lens nella barra */
+.lens-search-btn {
+  position: absolute; right: 54px; top: 26px; transform: translateY(-50%);
+  width: 38px; height: 38px; border-radius: 50%;
+  background: transparent; border: none; cursor: pointer; z-index: 55;
+  color: rgba(255,255,255,0.92); line-height: 1;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.lens-search-btn:hover { background: rgba(255,255,255,0.22); transform: translateY(-50%) scale(1.08); }
+#syria-toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(16px);z-index:999;background:rgba(16,24,34,.92);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:11px 20px;font:500 14px Inter,system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;backdrop-filter:blur(14px)}
+#syria-toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Icone Lucide ufficiali: uno stile solo, stroke 2, currentColor */
+.lucide{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;flex:none}
+.settings-btn svg,.lens-search-btn svg{width:21px;height:21px;stroke-width:2}
+.suggestion-icon{display:inline-flex;align-items:center;opacity:.7}
+.suggestion-icon svg{width:17px;height:17px}
+.suggestion-delete,.bg-history-btn,.delete-shortcut{display:inline-flex;align-items:center;justify-content:center;padding:0}
+.suggestion-delete svg{width:15px;height:15px}
+.bg-history-btn svg{width:14px;height:14px}
+.delete-shortcut svg{width:13px;height:13px}
+.shortcut-item:hover .delete-shortcut{display:inline-flex}
+.add-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.add-icon svg{width:30px;height:30px}
+.search-link-hint{display:inline-flex;align-items:center;gap:7px}
+.search-link-hint.hidden{display:none}
+.search-link-hint svg{width:15px;height:15px}
+
+/* Barra ricerca: niente segmento/scatola interna attorno alle icone (Ricky) */
+.search-box button,.search-box .lens-search-btn,.search-box .muse-search-btn{background:transparent;border:none;box-shadow:none;outline:none}
+.search-box button:hover{background:rgba(255,255,255,0.16)}

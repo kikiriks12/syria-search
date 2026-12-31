@@ -1,0 +1,80 @@
+{
+    "chrome_settings_overrides": {
+        "search_provider": {
+            "encoding": "UTF-8",
+            "favicon_url": "https://www.google.com/favicon.ico",
+            "is_default": true,
+            "keyword": "syria",
+            "name": "Syria Search",
+            "search_url": "https://www.google.com/search?q={searchTerms}",
+            "suggest_url": "https://suggestqueries.google.com/complete/search?client=chrome&q={searchTerms}"
+        }
+    },
+    "chrome_url_overrides": {
+        "newtab": "newtab.html"
+    },
+    "content_scripts": [
+        {
+            "js": [
+                "muse-autosend.js"
+            ],
+            "matches": [
+                "https://muse.ai/*",
+                "https://*.muse.ai/*"
+            ],
+            "run_at": "document_idle"
+        },
+        {
+            "js": [
+                "lucide-icons.js",
+                "syria-search-theme.js"
+            ],
+            "matches": [
+                "https://www.google.com/search*",
+                "https://google.com/search*",
+                "https://www.google.it/search*",
+                "https://google.it/search*"
+            ],
+            "run_at": "document_start"
+        }
+    ],
+    "description": "Nuova scheda personalizzabile e Syria Search: cerca su Google vestito a tema tuo.",
+    "host_permissions": [
+        "https://suggestqueries.google.com/*",
+        "https://muse.ai/*",
+        "https://*.muse.ai/*",
+        "https://www.google.com/search*",
+        "https://google.com/search*",
+        "https://www.google.it/search*",
+        "https://google.it/search*",
+        "https://lens.google.com/*",
+        "https://news.google.com/*",
+        "https://nominatim.openstreetmap.org/*"
+    ],
+    "icons": {
+        "128": "muse-m-icon.png"
+    },
+    "manifest_version": 3,
+    "name": "La Mia Nuova Scheda",
+    "permissions": [
+        "storage"
+    ],
+    "version": "1.14",
+    "web_accessible_resources": [
+        {
+            "matches": [
+                "https://www.google.com/*",
+                "https://google.com/*",
+                "https://www.google.it/*",
+                "https://google.it/*"
+            ],
+            "resources": [
+                "muse-m.png",
+                "newtab.html"
+            ]
+        }
+    ],
+    "background": {
+        "service_worker": "background.js"
+    }
+}

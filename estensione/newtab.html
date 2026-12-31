@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuova Scheda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="collage-bg" class="collage-bg"></div>
+  <div class="background-overlay"></div>
+
+  <main class="container">
+    <div id="clock" class="clock">00:00</div>
+    <h1 id="greeting" class="greeting">Ciao!</h1>
+
+    <!-- Tasto Muse con mascotte Syria -->
+    <a href="https://muse.ai" class="muse-btn">
+      <img src="syria.png" alt="Syria" class="muse-mascot"><img src="syria-pc.png" alt="Syria al PC" class="muse-mascot muse-mascot-pc">
+      Chiedi a Muse
+    </a>
+
+    <!-- Barra di ricerca -->
+    <div class="search-wrap">
+      <a id="search-link-hint" class="search-link-hint hidden" href="#"></a>
+    <form action="https://www.google.com/search" method="GET" class="search-box" id="search-form">
+      <input type="text" name="q" id="search-input" placeholder="Cerca con Syria Search, o incolla un’immagine con Ctrl+V..." autocomplete="off" autofocus>
+      <button type="button" id="lens-search-btn" class="lens-search-btn" title="Syria Lens: cerca con un’immagine (o Ctrl+V)" aria-label="Syria Lens"></button>
+      <button type="button" id="muse-search-btn" class="muse-search-btn" title="Chiedi a Muse">
+        <img src="muse-m.png" alt="" class="muse-m-img">
+      </button>
+      <div id="search-suggestions" class="search-suggestions hidden"></div>
+    </form>
+    </div>
+
+    <!-- Griglia Scorciatoie (il tasto + viene generato dal JS) -->
+    <div id="shortcuts-grid" class="shortcuts-grid"></div>
+
+    <!-- Blocco Note Rapide -->
+    <div class="notes-card">
+      <textarea id="quick-notes" placeholder="Scrivi qui i tuoi appunti veloci (salvati in automatico)..."></textarea>
+    </div>
+  </main>
+
+  <!-- Pulsante Impostazioni -->
+  <button id="settings-btn" class="settings-btn" title="Personalizza" aria-label="Personalizza"></button>
+
+  <!-- Pannello di Personalizzazione -->
+  <div id="settings-panel" class="settings-panel hidden">
+    <h3>Personalizza</h3>
+    <label>Il tuo nome:
+      <input type="text" id="input-name" placeholder="Es. Marco">
+    </label>
+    <label>Tema Predefinito:
+      <select id="input-theme">
+        <option value="aurora">Aurora Boreale (Scuro)</option>
+        <option value="sunset">Tramonto Caldo</option>
+        <option value="ocean">Oceano Profondo</option>
+        <option value="minimal">Minimal Grigio</option>
+      </select>
+    </label>
+    <label>Il tuo Sfondo (incolla URL immagine):
+      <textarea id="input-bg-url" rows="3" placeholder="Incolla uno o più link immagine (righe, spazi o virgole): più link = collage"></textarea>
+    </label>
+    <label>Come mostrare lo sfondo:
+      <select id="input-bg-fit">
+        <option value="cover">Ingrandisci a tutto schermo</option>
+        <option value="contain">Dimensione originale con bordi sfumati</option>
+      </select>
+    </label>
+    <div class="bg-history-wrap">
+      <div class="bg-history-title">Cronologia sfondi</div>
+      <div id="bg-history" class="bg-history"></div>
+      <div id="bg-history-empty" class="bg-history-empty">Nessuno sfondo salvato. Incolla un URL qui sopra e verrà salvato qui.</div>
+    </div>
+  </div>
+
+  <!-- Modale Aggiungi Scorciatoia (Nascosto di default) -->
+  <div id="shortcut-modal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Nuova Scorciatoia</h3>
+      <input type="text" id="modal-name" placeholder="Nome (es. Netflix)">
+      <input type="url" id="modal-url" placeholder="URL (es. https://netflix.com)">
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn-secondary">Annulla</button>
+        <button id="modal-save" class="btn-primary">Aggiungi</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="lucide-icons.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
