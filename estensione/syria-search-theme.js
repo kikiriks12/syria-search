@@ -22,20 +22,28 @@
     '#syria-search-overlay{position:fixed;inset:0;z-index:-1;contain:strict;background:rgba(6,10,16,.34);pointer-events:none}',
     // Via la barra nera verticale a sinistra (rail AI Mode di Google) e il suo spazio
     '[data-below-delight]{display:none!important}',
-    // Barra sezioni ORIGINARIA Google visibile (Ricky): vetro trasparente, voci piccoline tolte da JS
+    // Barra sezioni ORIGINARIA Google visibile (Ricky): vetro, ma abbastanza
+    // opaca da vedersi bene sulla foto (prima troppo trasparente, Ricky).
     '#appbar,.sfbg{display:none!important}',
-    '#hdtb,#top_nav,.MUFPAc,#hdtb-msb{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important}',
-    '#hdtb a,#top_nav a,.MUFPAc a,#hdtb-msb a,#hdtb [role="tab"],#top_nav [role="tab"]{color:#dbe6f2!important;text-decoration:none!important;background:transparent!important;border:none!important}',
+    '#hdtb,#top_nav,.MUFPAc,#hdtb-msb{background:rgba(10,18,28,.56)!important;background-color:rgba(10,18,28,.56)!important;border:none!important;box-shadow:0 6px 18px rgba(0,0,0,.28)!important}',
+    '#hdtb a,#top_nav a,.MUFPAc a,#hdtb-msb a,#hdtb [role="tab"],#top_nav [role="tab"]{color:#eef4fb!important;text-decoration:none!important;background:transparent!important;border:none!important;text-shadow:0 1px 6px rgba(0,0,0,.45)}',
     '#hdtb a:hover,#top_nav a:hover,.MUFPAc a:hover,#hdtb-msb a:hover{color:#fff!important}',
     '#hdtb .hdtb-msel,#top_nav .hdtb-msel,.MUFPAc .hdtb-msel,#hdtb [aria-selected="true"],#top_nav [aria-selected="true"]{color:#fff!important;border-bottom:3px solid #2f9bff!important}',
     '#hdtb div,#top_nav div,.MUFPAc div,#hdtb-msb div{background:transparent!important;background-color:transparent!important;box-shadow:none!important}',
     '#cnt,#rcnt,#searchform,.minidiv,header{border:none!important;border-bottom:none!important}',
-    // Struttura Google: via i fondi bianchi/neri pieni, niente banda sfumata in header
-    '#main,#cnt,#rcnt,#center_col,#rhs,#botstuff,#search,#fbar,#footcnt,.sfbg,#searchform,.minidiv,#gb,header{background:transparent!important;box-shadow:none!important;border:none!important}',
-    '#searchform,.minidiv{;-webkit-}',
-    // Barra di ricerca glass
-    '.RNNXgb,form[role="search"] .RNNXgb{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.30)!important;border-radius:28px!important;box-shadow:0 4px 16px rgba(0,0,0,.26)!important;-webkit-}',
-    '.RNNXgb:hover,.RNNXgb:focus-within{background:rgba(255,255,255,.19)!important;border-color:rgba(255,255,255,.45)!important}',
+    // Struttura Google: via i fondi bianchi/neri pieni. Header e barra sezioni
+    // restano vetro scuro abbastanza opaco da leggersi sulla foto.
+    '#main,#cnt,#rcnt,#center_col,#rhs,#botstuff,#search,#fbar,#footcnt,.sfbg,#gb,header{background:transparent!important;box-shadow:none!important;border:none!important}',
+    '#searchform,.minidiv{background:rgba(10,18,28,.46)!important;box-shadow:none!important;border:none!important}',
+    // Header sticky che sparisce scorrendo giu e ricompare scorrendo su (Ricky),
+    // M blu e logo compresi. Solo transform/opacity: niente salti di layout.
+    '#searchform,.minidiv{position:sticky!important;top:0!important;z-index:9995!important;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .24s!important;will-change:transform,opacity}',
+    '#hdtb,#top_nav,.MUFPAc{position:sticky!important;top:var(--syria-header-h,64px)!important;z-index:9994!important;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .24s!important;will-change:transform,opacity}',
+    'html.syria-chrome-hidden #searchform,html.syria-chrome-hidden .minidiv,html.syria-chrome-hidden #hdtb,html.syria-chrome-hidden #top_nav,html.syria-chrome-hidden .MUFPAc{transform:translateY(-140%)!important;opacity:0!important;pointer-events:none!important}',
+    'html.syria-chrome-hidden #syria-logo,html.syria-chrome-hidden #syria-search-m{transform:translateY(-110px)!important;opacity:0!important;pointer-events:none!important}',
+    // Barra di ricerca glass, piu opaca: prima non si vedeva (Ricky)
+    '.RNNXgb,form[role="search"] .RNNXgb{background:rgba(13,24,36,.74)!important;border:1px solid rgba(255,255,255,.40)!important;border-radius:28px!important;box-shadow:0 6px 20px rgba(0,0,0,.34)!important}',
+    '.RNNXgb:hover,.RNNXgb:focus-within{background:rgba(16,29,43,.84)!important;border-color:rgba(255,255,255,.55)!important}',
     'textarea[name="q"],input[name="q"],.gLFyf{background:transparent!important;color:#fff!important;caret-color:#8ab4f8!important}',
     '.RNNXgb svg{fill:#cfd8e3!important;color:#cfd8e3!important}',
     // Icone barra: lineari minimal, niente emoji/colorate/piene (Ricky)
@@ -91,15 +99,16 @@
     '#cnt{margin-top:10px!important}',
     '#rcnt{gap:28px!important}',
     // M blu pulita: niente cerchio, posizionata via JS accanto alla barra
-    '#syria-search-m{position:fixed;top:20px;right:190px;z-index:9999;width:46px;height:46px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .2s}',
+    '#syria-search-m{position:fixed;top:20px;right:190px;z-index:9999;width:46px;height:46px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;opacity:1;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .24s}',
     '#syria-search-m:hover{transform:scale(1.10)}',
-    '#syria-search-m img{width:40px;height:auto;display:block;pointer-events:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}',
+    'html.syria-chrome-hidden #syria-search-m:hover{transform:translateY(-110px)!important}',
+    '#syria-search-m img{width:40px;height:auto;display:block;pointer-events:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}',
     // Logo Google originale: via del tutto, resta solo Syria Search
     '#logo,.logo,a[aria-label="Google"],a[title="Google"],img[alt="Google"],img[src*="googlelogo"]{display:none!important}',
-    '#syria-logo{position:fixed;top:22px;left:24px;z-index:10000;display:flex;align-items:center;gap:9px;text-decoration:none;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1}',
-    '#syria-logo img{width:30px;height:auto;display:block}',
-    '#syria-logo .syria{font-size:23px;font-weight:700;letter-spacing:-.5px;color:#fff}',
-    '#syria-logo .search{font-size:23px;font-weight:300;letter-spacing:-.5px;color:rgba(255,255,255,.82);margin-left:-4px}',
+    '#syria-logo{position:fixed;top:18px;left:14px;z-index:10000;display:flex;align-items:center;gap:7px;text-decoration:none;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1;background:rgba(10,18,28,.58);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px 6px 10px;opacity:1;transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .24s}',
+    '#syria-logo img{width:24px;height:auto;display:block}',
+    '#syria-logo .syria{font-size:19px;font-weight:700;letter-spacing:-.5px;color:#fff}',
+    '#syria-logo .search{font-size:19px;font-weight:300;letter-spacing:-.5px;color:rgba(255,255,255,.82);margin-left:-4px}',
     '#syria-logo .dot{width:7px;height:7px;border-radius:50%;background:#2f9bff;margin-left:-3px;align-self:flex-end;margin-bottom:4px}',
     // Schede destre come la scheda conoscenza (Ricky): titolo, contenuto principale,
     // freccina per allargare. Niente pillole icona.
@@ -257,10 +266,21 @@
   }
   // mode 'send' (M blu): Muse invia da solo. mode 'prefill' (AI Mode):
   // domanda già scritta nel composer, l'invio lo fa Ricky manualmente.
+  function museUrl(mode, q) {
+    q = typeof q === 'string' ? q : currentQuery();
+    if (!q) return 'https://muse.ai';
+    return 'https://muse.ai/?muse_q=' + encodeURIComponent(q) +
+      (mode === 'prefill' ? '&muse_mode=prefill' : '');
+  }
   function askMuse(mode) {
     var q = currentQuery();
-    if (!q) { window.location.href = 'https://muse.ai'; return; }
-    try { navigator.clipboard.writeText(q); } catch (e) {}
+    var url = museUrl(mode, q);
+    if (!q) { window.location.assign(url); return; }
+    // Appunti come rete di sicurezza: se la copia fallisce, si va lo stesso.
+    try {
+      var p = navigator.clipboard && navigator.clipboard.writeText(q);
+      if (p && p.catch) p.catch(function () {});
+    } catch (e) {}
     var item = {
       text: q, ts: Date.now(), mode: mode === 'prefill' ? 'prefill' : 'send',
       id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8)
@@ -269,13 +289,17 @@
     var go = function () {
       if (gone) return;
       gone = true;
-      window.location.href = 'https://muse.ai/?muse_q=' + encodeURIComponent(q) +
-        (item.mode === 'prefill' ? '&muse_mode=prefill' : '');
+      // La domanda viaggia anche nell'URL: anche se lo storage fallisce,
+      // Muse si apre comunque con la domanda gia scritta. Mai click morto.
+      window.location.assign(url);
     };
     try {
       if (window.chrome && chrome.storage && chrome.storage.local) {
-        chrome.storage.local.set({ muse_pending_question: item }, go);
-        setTimeout(go, 800); // se il callback non torna, vai comunque
+        chrome.storage.local.set({ muse_pending_question: item }, function () {
+          try { void chrome.runtime.lastError; } catch (e) {}
+          go();
+        });
+        setTimeout(go, 350); // se il callback non torna, vai comunque
         return;
       }
     } catch (e) {}
@@ -740,29 +764,64 @@
     }
   }
   function labelOf(el) {
-    var t = '';
-    for (var i = 0; i < el.childNodes.length && t.length < 30; i++) {
-      if (el.childNodes[i].nodeType === 3) t += el.childNodes[i].textContent;
+    var t = (el.getAttribute && (el.getAttribute('aria-label') || '')) || '';
+    if (!t) {
+      for (var i = 0; i < el.childNodes.length && t.length < 40; i++) {
+        if (el.childNodes[i].nodeType === 3) t += el.childNodes[i].textContent;
+      }
     }
     t = t.trim();
-    if (!t && el.children.length <= 2) t = (el.textContent || '').trim();
-    t=t.replace(/[▾▼▸>]/g,'').trim(); return t.length <= 16 ? t : '';
+    if (!t && el.children.length <= 3) t = (el.textContent || '').trim();
+    t = t.replace(/\s+/g, ' ').replace(/[▾▼▸>✨]/g, '').trim();
+    return t.length <= 24 ? t : '';
+  }
+  // AI Mode nativo: il click Google aprirebbe il suo pannello, che noi
+  // nascondiamo, quindi sembrava morto. Ora la voce punta davvero a Muse:
+  // href riscritto (funziona anche con click centrale) + click intercettato
+  // in delega su tutto il documento, qualunque sia il markup Google.
+  function isAiModeEl(el) {
+    if (!el || el.closest('#syria-side')) return false;
+    var href = (el.getAttribute && el.getAttribute('href')) || '';
+    if (/[?&]udm=50(?:&|$)/.test(href)) return true;
+    var label = labelOf(el).toLowerCase();
+    return label === 'ai mode' || label.indexOf('ai mode') === 0;
+  }
+  function bindAiMode(el) {
+    el.dataset.syriaAiBound = '1';
+    el.title = 'Apre Muse con la domanda già scritta: invii tu';
+    if (el.tagName === 'A') el.setAttribute('href', museUrl('prefill'));
+  }
+  var aiDelegateBound = false;
+  function bindAiDelegate() {
+    if (aiDelegateBound) return;
+    aiDelegateBound = true;
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      var el = t && t.closest
+        ? t.closest('a, button, [role="tab"], [role="button"]')
+        : null;
+      if (!el || !isAiModeEl(el)) return;
+      var r = el.getBoundingClientRect();
+      if (!(r.top < 460 && r.width > 0 && r.width < 340 && r.height < 90)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      askMuse('prefill');
+    }, true);
+    // Se Ricky cambia la domanda nella barra, l'href AI Mode resta aggiornato.
+    document.addEventListener('input', function (e) {
+      if (e.target && (e.target.name === 'q')) pruneGoogleTabs();
+    }, true);
   }
   function pruneGoogleTabs() {
+    bindAiDelegate();
     var removed = false;
     var seen = new Set();
-    document.querySelectorAll('#hdtb a, #top_nav a, .MUFPAc a, #hdtb-msb a, #hdtb [role="tab"], #top_nav [role="tab"], header a[href*="udm="], header a[href*="tbm="], #cnt a[href*="tbm=nws"], #cnt a[href*="udm=28"]').forEach(function (el) {
+    document.querySelectorAll('#hdtb a, #hdtb button, #top_nav a, #top_nav button, .MUFPAc a, .MUFPAc button, #hdtb-msb a, #hdtb [role="tab"], #top_nav [role="tab"], header a[href*="udm="], header a[href*="tbm="], header button, #cnt a[href*="tbm=nws"], #cnt a[href*="udm=28"]').forEach(function (el) {
       if (seen.has(el) || el.closest('#syria-side') || el.dataset.syriaHidden) return;
       seen.add(el);
+      if (isAiModeEl(el)) { bindAiMode(el); return; }
       var label = labelOf(el);
-      if (label === 'AI Mode' && !el.dataset.syriaAiBound) {
-        el.dataset.syriaAiBound = '1';
-        el.title = 'Apre Muse con la domanda già scritta: invii tu';
-        el.addEventListener('click', function (e) {
-          e.preventDefault(); e.stopPropagation(); askMuse('prefill');
-        }, true);
-        return;
-      }
       if (REMOVE_TAB_LABELS.indexOf(label) === -1) return;
       var r = el.getBoundingClientRect();
       if (!(r.width > 0 && r.width < 260 && r.top >= 0 && r.top < 420 && r.height > 0 && r.height < 70)) return;
@@ -953,8 +1012,42 @@
     restyleKebabs();
   }
 
+  // Header/barra/logo/M: spariscono scorrendo giu, ricompaiono appena
+  // riscorri su anche una volta (Ricky). Listener passivo + rAF, leggero.
+  var scrollBound = false;
+  function bindScrollHide() {
+    if (scrollBound) return;
+    scrollBound = true;
+    var lastY = window.scrollY || 0;
+    var ticking = false;
+    function apply() {
+      ticking = false;
+      var y = window.scrollY || 0;
+      var delta = y - lastY;
+      if (y < 70) document.documentElement.classList.remove('syria-chrome-hidden');
+      else if (delta > 6 && y > 90) document.documentElement.classList.add('syria-chrome-hidden');
+      else if (delta < -4) document.documentElement.classList.remove('syria-chrome-hidden');
+      lastY = y;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(apply); }
+    }, { passive: true });
+    document.addEventListener('focusin', function (e) {
+      if (e.target && e.target.name === 'q') {
+        document.documentElement.classList.remove('syria-chrome-hidden');
+      }
+    }, true);
+  }
+
   // M e schede allineate alla barra vera (solo a init/resize, debounced)
   function positionChrome() {
+    var head = document.querySelector('#searchform, .minidiv');
+    if (head) {
+      var hh = head.getBoundingClientRect().height;
+      if (hh > 30 && hh < 220) {
+        document.documentElement.style.setProperty('--syria-header-h', Math.round(hh) + 'px');
+      }
+    }
     var bar = document.querySelector('.RNNXgb');
     var m = document.getElementById('syria-search-m');
     if (!bar || !m) return;
@@ -1026,6 +1119,8 @@
     document.body.appendChild(fileInput);
     addLogo();
     addSideCards();
+    bindAiDelegate();
+    bindScrollHide();
     positionChrome();
     window.addEventListener('resize', onResize);
     var clean = function () { cleanupGoogleChrome(); positionChrome(); };
