@@ -22,8 +22,13 @@
     '#syria-search-overlay{position:fixed;inset:0;z-index:-1;contain:strict;background:rgba(6,10,16,.34);pointer-events:none}',
     // Via la barra nera verticale a sinistra (rail AI Mode di Google) e il suo spazio
     '[data-below-delight]{display:none!important}',
-    // Via la riga tabs Google: restano solo le sezioni Syria
-    '#hdtb,#top_nav,.MUFPAc,#hdtb-msb,#appbar,.sfbg{display:none!important}',
+    // Barra sezioni ORIGINARIA Google visibile (Ricky): vetro trasparente, voci piccoline tolte da JS
+    '#appbar,.sfbg{display:none!important}',
+    '#hdtb,#top_nav,.MUFPAc,#hdtb-msb{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important}',
+    '#hdtb a,#top_nav a,.MUFPAc a,#hdtb-msb a,#hdtb [role="tab"],#top_nav [role="tab"]{color:#dbe6f2!important;text-decoration:none!important;background:transparent!important;border:none!important}',
+    '#hdtb a:hover,#top_nav a:hover,.MUFPAc a:hover,#hdtb-msb a:hover{color:#fff!important}',
+    '#hdtb .hdtb-msel,#top_nav .hdtb-msel,.MUFPAc .hdtb-msel,#hdtb [aria-selected="true"],#top_nav [aria-selected="true"]{color:#fff!important;border-bottom:3px solid #2f9bff!important}',
+    '#hdtb div,#top_nav div,.MUFPAc div,#hdtb-msb div{background:transparent!important;background-color:transparent!important;box-shadow:none!important}',
     '#cnt,#rcnt,#searchform,.minidiv,header{border:none!important;border-bottom:none!important}',
     // Struttura Google: via i fondi bianchi/neri pieni, niente banda sfumata in header
     '#main,#cnt,#rcnt,#center_col,#rhs,#botstuff,#search,#fbar,#footcnt,.sfbg,#searchform,.minidiv,#gb,header{background:transparent!important;box-shadow:none!important;border:none!important}',
@@ -76,14 +81,14 @@
     '#botstuff td a,#pnnext,#pnprev{color:#8ab4f8!important}',
     '#search img{border-radius:12px}',
     // Miniature video: niente riquadro/bordo/sfondo attorno (Ricky)
-    '#search .syria-thumb-wrap,#search .syria-thumb-wrap>div,#search .syria-thumb-wrap>a{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;outline:none!important;padding:0!important}',
-    '#search .syria-thumb-wrap img,#search .syria-thumb-wrap video{border:none!important;box-shadow:none!important;border-radius:14px!important;display:block}',
+    '.syria-thumb-wrap,.syria-thumb-wrap>div,.syria-thumb-wrap>a{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;outline:none!important;padding:0!important}',
+    '.syria-thumb-wrap img,.syria-thumb-wrap video{border:none!important;box-shadow:none!important;border-radius:14px!important;display:block}',
     '#search .g img,#search .g video{border:none!important;box-shadow:none!important}',
     '.aajZCb,.erkvQe{background:rgba(20,28,38,.88)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:0 0 24px 24px!important;-webkit-}',
     '.aajZCb li,.erkvQe li{color:#e8eaed!important}',
     '.aajZCb li:hover,.erkvQe li:hover{background:rgba(255,255,255,.12)!important}',
     // Respiro layout: colonne allineate, niente incollato ai bordi
-    '#cnt{margin-top:58px!important}',
+    '#cnt{margin-top:10px!important}',
     '#rcnt{gap:28px!important}',
     // M blu pulita: niente cerchio, posizionata via JS accanto alla barra
     '#syria-search-m{position:fixed;top:20px;right:190px;z-index:9999;width:46px;height:46px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .2s}',
@@ -96,20 +101,6 @@
     '#syria-logo .syria{font-size:23px;font-weight:700;letter-spacing:-.5px;color:#fff}',
     '#syria-logo .search{font-size:23px;font-weight:300;letter-spacing:-.5px;color:rgba(255,255,255,.82);margin-left:-4px}',
     '#syria-logo .dot{width:7px;height:7px;border-radius:50%;background:#2f9bff;margin-left:-3px;align-self:flex-end;margin-bottom:4px}',
-    // Sezioni principali (Tutti, AI Mode, Immagini, Video): orizzontali in alto, barra principale (Ricky)
-    '#syria-main-sections{position:fixed;top:10px;left:210px;z-index:9998;display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;background:rgba(16,26,38,.42);border:1px solid rgba(255,255,255,.24);-webkit-;box-shadow:0 4px 16px rgba(0,0,0,.26);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}',
-    '#syria-main-sections svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}',
-    '#syria-main-sections a,#syria-main-sections button{appearance:none;border:0;background:transparent;color:#dbe6f2;font-size:14px;font-weight:500;padding:8px 16px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px;transition:background .18s,color .18s}',
-    '#syria-main-sections a:hover,#syria-main-sections button:hover{background:rgba(255,255,255,.16);color:#fff}',
-    '#syria-main-sections .active{background:rgba(47,155,255,.88);color:#fff;box-shadow:0 4px 18px rgba(47,155,255,.45)}',
-    '#syria-main-sections .ai{color:#bfe0ff;font-weight:650}',
-    '#syria-images-link{position:fixed;top:110px;left:210px;z-index:9998;display:flex;padding:6px;border-radius:999px;background:rgba(16,26,38,.42);border:1px solid rgba(255,255,255,.24);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}',
-    '#syria-images-link svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}',
-    '#syria-images-link a{color:#dbe6f2;font-size:14px;font-weight:500;padding:8px 16px;border-radius:999px;text-decoration:none;white-space:nowrap;display:flex;align-items:center;gap:8px}',
-    '#syria-images-link a:hover{background:rgba(255,255,255,.16);color:#fff}',
-    '#syria-images-link a.active{background:rgba(47,155,255,.88);color:#fff}',
-    // Spazio sopra per la barra sezioni: la ricerca scende, niente sovrapposizioni
-    '#searchform,.minidiv{margin-top:54px!important}',
     // Schede destre come la scheda conoscenza (Ricky): titolo, contenuto principale,
     // freccina per allargare. Niente pillole icona.
     '#syria-side{position:fixed;top:150px;right:18px;z-index:9997;width:342px;max-height:calc(100vh - 190px);overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:16px;scrollbar-width:none;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}',
@@ -155,7 +146,7 @@
     '@media(max-width:900px){#syria-side{display:none}#syria-logo{left:14px}}',
     'html.syria-images #syria-side{display:none}',
     // --- Pagina Immagini (udm=2 / tbm=isch): niente chip bianchi, niente griglia opaca ---
-    'html.syria-images #cnt{margin-top:58px!important}',
+    'html.syria-images #cnt{margin-top:10px!important}',
     'html.syria-images #islrg,html.syria-images #islrc,html.syria-images .islrc,html.syria-images #search,html.syria-images #rso,html.syria-images #cnt,html.syria-images #rcnt,html.syria-images #center_col{background:transparent!important;border:none!important;box-shadow:none!important}',
     // Qualunque contenitore interno della griglia: via fondi pieni Google (neri/bianchi).
     // Le schede vetro le rimette la regola .syria-img-card qui sotto, piu specifica.
@@ -165,7 +156,7 @@
     // Marcati da JS (.syria-chip) + selettori noti come rete di sicurezza.
     'html.syria-images .syria-chips,html.syria-images #kO001e,html.syria-images .KZ8p5e,html.syria-images .syria-chips>div,html.syria-images .syria-chips>span{background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important;scrollbar-width:none}',
     'html.syria-images .syria-chips::-webkit-scrollbar{display:none}',
-    'html.syria-images #cnt a.syria-chip,html.syria-images .syria-chip,html.syria-images a.syria-chip,html.syria-images #kO001e a,html.syria-images .fKDwNb{background:rgba(255,255,255,.14)!important;background-color:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.26)!important;border-radius:999px!important;color:#eef2f8!important;box-shadow:none!important;overflow:hidden!important}',
+    'html.syria-images #cnt a.syria-chip,html.syria-images .syria-chip,html.syria-images a.syria-chip,html.syria-images #kO001e a,html.syria-images .fKDwNb{background:rgba(255,255,255,.14)!important;background-color:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.26)!important;border-radius:999px!important;color:#eef2f8!important;box-shadow:none!important;overflow:hidden!important;text-decoration:none!important}',
     'html.syria-images .syria-chip:hover,html.syria-images a.syria-chip:hover{background:rgba(255,255,255,.23)!important;background-color:rgba(255,255,255,.23)!important}',
     'html.syria-images .syria-chip img{border-radius:50%!important}',
     'html.syria-images .syria-chip div,html.syria-images .syria-chip span{color:#eef2f8!important;background:transparent!important;background-color:transparent!important;border:none!important;box-shadow:none!important}',
@@ -574,33 +565,8 @@
     if (window.requestIdleCallback) requestIdleCallback(startGeo, { timeout: 5000 }); else setTimeout(startGeo, 3000);
     return card;
   }
-  function addSections() {
-    if (document.getElementById('syria-main-sections')) return;
-    var active = activeSection();
-    function link(pair) {
-      var a = document.createElement('a');
-      a.href = sectionUrl(pair[0]);
-      a.innerHTML = (BAR_ICONS[pair[2]] || '') + '<span>' + pair[1] + '</span>';
-      if (pair[0] === active) a.className = 'active';
-      return a;
-    }
-    // Principali orizzontali in alto: Tutti, AI Mode, Immagini, Video
-    var main = document.createElement('nav');
-    main.id = 'syria-main-sections';
-    main.setAttribute('aria-label', 'Sezioni principali Syria Search');
-    main.appendChild(link(['tutti', 'Tutti', 'layout-grid']));
-    var ai = document.createElement('button');
-    ai.type = 'button'; ai.className = 'ai'; ai.innerHTML = BAR_ICONS.spark + '<span>AI Mode</span>';
-    ai.title = 'Apre Muse con la domanda già scritta: invii tu';
-    ai.addEventListener('click', function () { askMuse('prefill'); });
-    main.appendChild(ai);
-    main.appendChild(link(['video', 'Video', 'video']));
-    document.body.appendChild(main);
-    var imgNav = document.createElement('nav');
-    imgNav.id = 'syria-images-link';
-    imgNav.setAttribute('aria-label', 'Immagini Syria Search');
-    imgNav.appendChild(link(['immagini', 'Immagini', 'image']));
-    document.body.appendChild(imgNav);
+  function addSideCards() {
+    if (document.getElementById('syria-side')) return;
     // Destra, zona vuota: schede conoscenza Notizie, Shopping, Maps + Lens semplice.
     // Caricamento lazy: non blocca i risultati.
     var side = document.createElement('aside');
@@ -732,7 +698,7 @@
   // Tre pallini risultati/pannello/Immagini: icona Lucide pulita, niente scatola.
   // Elemento e handler Google restano, cambia solo il contenuto.
   function isKebab(el) {
-    if (el.closest('#syria-side, #syria-main-sections, .RNNXgb, #syria-search-m')) return false;
+    if (el.closest('#syria-side, .RNNXgb, #syria-search-m')) return false;
     var label = ((el.getAttribute && (el.getAttribute('aria-label') || el.getAttribute('title'))) || '').toLowerCase();
     if (/altre azioni|more actions|informazioni su questo|informazioni su|about this result|about this|opzioni aggiuntive|more options|azioni aggiuntive/.test(label)) return true;
     var t = (el.textContent || '').trim();
@@ -758,13 +724,15 @@
     });
   }
 
-  // --- Una sola barra sezioni + pulizia, LEGGERO (Ricky: cambiare sezione era lentissimo) ---
+  // --- Barra Google originaria ripulita + pulizia, LEGGERO ---
   // Prima: MutationObserver su tutto il body che ogni 120ms rescansionava l'intero DOM,
   // leggeva textContent di antenati enormi e faceva getBoundingClientRect a raffica.
   // Ora: poche passate mirate all'inizio + osservatore solo sui nodi aggiunti in alto,
   // debounced, che si spegne da solo. Niente scansioni continue.
-  var TAB_LABELS = ['AI Mode','Tutti','Immagini','Video','Notizie','Video brevi','Web','Altro','Strumenti','Shopping','Maps','Libri','Finanza'];
-  var tabsHidden = false;
+  // Barra originaria Google: restano Tutti, AI Mode, Immagini, Video e voci principali.
+  // Via solo Notizie, Shopping, Maps, Lens, Strumenti e piccoline spostate a destra.
+  var REMOVE_TAB_LABELS = ['Notizie','Shopping','Maps','Lens','Strumenti','Altro','Web','Video brevi','Libri','Finanza'];
+  var tabsPruned = false;
   function hideEl(el) {
     if (el && el.style && !el.dataset.syriaHidden) {
       el.dataset.syriaHidden = '1';
@@ -772,105 +740,57 @@
     }
   }
   function labelOf(el) {
-    // Testo diretto breve, senza leggere sottoalberi enormi
     var t = '';
     for (var i = 0; i < el.childNodes.length && t.length < 30; i++) {
       if (el.childNodes[i].nodeType === 3) t += el.childNodes[i].textContent;
     }
     t = t.trim();
     if (!t && el.children.length <= 2) t = (el.textContent || '').trim();
-    t=t.replace(/[\u25be\u25bc\u25b8>]/g,'').trim(); return t.length <= 16 ? t : '';
+    t=t.replace(/[▾▼▸>]/g,'').trim(); return t.length <= 16 ? t : '';
   }
-  function hideGoogleTabs() {
-    // Solo link/tab nella zona alta della pagina, fuori dalla barra Syria
-    var matches = [];
-    // Scansione leggera: prima solo controlli veri, poi nodi di testo con etichetta
-    // esatta (rect letto solo per quei pochi). Mai getBoundingClientRect su ogni div/span.
+  function pruneGoogleTabs() {
+    var removed = false;
     var seen = new Set();
-    var consider = function (el) {
-      if (!el || seen.has(el)) return;
+    document.querySelectorAll('#hdtb a, #top_nav a, .MUFPAc a, #hdtb-msb a, #hdtb [role="tab"], #top_nav [role="tab"], header a[href*="udm="], header a[href*="tbm="], #cnt a[href*="tbm=nws"], #cnt a[href*="udm=28"]').forEach(function (el) {
+      if (seen.has(el) || el.closest('#syria-side') || el.dataset.syriaHidden) return;
       seen.add(el);
-      if (el.closest('#syria-side, #syria-main-sections') || el.dataset.syriaHidden) return;
-      if (TAB_LABELS.indexOf(labelOf(el)) === -1) return;
-      var r = el.getBoundingClientRect();
-      if (r.width > 0 && r.width < 260 && r.top >= 0 && r.top < 420 && r.height > 0 && r.height < 70) matches.push(el);
-    };
-    document.querySelectorAll('#cnt a, #cnt [role="tab"], header a, #appbar a, #hdtb a, a[href*="udm="], a[href*="tbm="]').forEach(consider);
-    var distinct = {};
-    matches.forEach(function (el) { distinct[labelOf(el)] = 1; });
-    if (Object.keys(distinct).length < 2) {
-      // Residuo singolo (es. solo "Strumenti" buttato sullo sfondo): via anche da solo.
-      // Solo etichette inutili da sole, mai Tutti/Immagini/Video/AI Mode se fossero gli unici.
-      var lone = matches.filter(function (el) {
-        return ['Strumenti', 'Altro', 'Web', 'Video brevi', 'Libri', 'Finanza'].indexOf(labelOf(el)) !== -1;
-      });
-      if (!lone.length) return false;
-      lone.forEach(function (el) {
-        var band = el.parentElement;
-        for (var up = 0; band && up < 5; up++, band = band.parentElement) {
-          var br = band.getBoundingClientRect();
-          if (br.width > 500 && br.height > 0 && br.height < 90 && br.top < 420 &&
-              !band.querySelector('#rso, #islrg, textarea[name="q"]')) hideEl(band);
-        }
-        var wrap = el.closest('li') || el;
-        if (wrap === el && el.parentElement) {
-          var pr = el.parentElement.getBoundingClientRect();
-          if (pr.height < 80 && pr.width < 320 && !el.parentElement.querySelector('#rso, #islrg, textarea[name="q"]')) {
-            wrap = el.parentElement;
-          }
-        }
-        hideEl(wrap);
-      });
-      tabsHidden = true;
-      return true;
-    }
-    // Antenato comune piu' piccolo che contiene almeno 4 etichette diverse
-    function ancestors(el) {
-      var chain = [], n = el.parentElement;
-      while (n && n !== document.body && chain.length < 8) { chain.push(n); n = n.parentElement; }
-      return chain;
-    }
-    var chains = matches.map(ancestors);
-    var common = chains[0].filter(function (n) {
-      return chains.every(function (c) { return c.indexOf(n) !== -1; });
-    });
-    for (var c = 0; c < common.length; c++) {
-      var node = common[c];
-      if (node.closest('#syria-side, #syria-main-sections')) continue;
-      // Mai contenitori con barra di ricerca o risultati dentro
-      if (node.querySelector('textarea[name="q"], input[name="q"], #rso, #center_col, #islrg')) continue;
-      var inside = {};
-      matches.forEach(function (el) { if (node.contains(el)) inside[labelOf(el)] = 1; });
-      if (Object.keys(inside).length < 2) continue;
-      var r = node.getBoundingClientRect();
-      if (r.width > 180 && r.height > 0 && r.height < 120 && r.top < 420) {
-        hideEl(node);
-        tabsHidden = true;
-        return true;
+      var label = labelOf(el);
+      if (label === 'AI Mode' && !el.dataset.syriaAiBound) {
+        el.dataset.syriaAiBound = '1';
+        el.title = 'Apre Muse con la domanda già scritta: invii tu';
+        el.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopPropagation(); askMuse('prefill');
+        }, true);
+        return;
       }
-    }
-    // Alternativa estrema: nascondi i singoli link Google duplicati (wrapper piccolo)
-    matches.forEach(function (el) {
+      if (REMOVE_TAB_LABELS.indexOf(label) === -1) return;
+      var r = el.getBoundingClientRect();
+      if (!(r.width > 0 && r.width < 260 && r.top >= 0 && r.top < 420 && r.height > 0 && r.height < 70)) return;
       var wrap = el.closest('li') || el;
       if (wrap === el && el.parentElement) {
         var pr = el.parentElement.getBoundingClientRect();
-        if (pr.height < 80 && pr.width < 220) wrap = el.parentElement;
+        // Solo wrapper piccolo della singola voce: mai la barra intera
+        if (pr.height < 80 && pr.width < 220 && !el.parentElement.querySelector('textarea[name="q"], #rso, #islrg')) {
+          var siblings = el.parentElement.querySelectorAll('a, [role="tab"]');
+          if (siblings.length <= 1) wrap = el.parentElement;
+        }
       }
       hideEl(wrap);
+      removed = true;
     });
-    tabsHidden = true;
-    return true;
+    if (removed) tabsPruned = true;
+    return removed;
   }
   var chromeCleaned = false;
   var thumbsDone = false;
   function tagVideoThumbs() {
     if (thumbsDone) return;
     thumbsDone = true;
-    document.querySelectorAll('#search img, #search video').forEach(function (m) {
+    document.querySelectorAll('#search img, #search video, #rso img, #rso video').forEach(function (m) {
       var n = m.parentElement;
       for (var up = 0; n && up < 3; up++, n = n.parentElement) {
         if (n.classList && n.classList.contains('g')) break;
-        if (!n.closest('#syria-side, #syria-main-sections')) n.classList.add('syria-thumb-wrap');
+        if (!n.closest('#syria-side')) n.classList.add('syria-thumb-wrap');
       }
     });
   }
@@ -897,7 +817,7 @@
       document.body.style.setProperty('padding-left', '0', 'important');
       document.body.style.setProperty('margin-left', '0', 'important');
     }
-    hideGoogleTabs();
+    pruneGoogleTabs();
     if (IS_IMAGES) tagImagePage();
   }
   // Pagina Immagini: marca chip, schede e pulsante "Mostra altre immagini".
@@ -922,7 +842,7 @@
           if (!card) card = n;
         }
       }
-      if (card && card !== document.body && !card.closest('#syria-side, #syria-main-sections')) {
+      if (card && card !== document.body && !card.closest('#syria-side')) {
         card.classList.add('syria-img-card');
         img.dataset.syriaCardDone = '1';
         found++;
@@ -939,7 +859,7 @@
     var links = Array.prototype.slice.call(document.querySelectorAll('#cnt a, #kO001e a'), 0, 120);
     var rows = {};
     links.forEach(function (a) {
-      if (a.closest('#syria-side, #syria-main-sections, #syria-images-link, .syria-img-card')) return;
+      if (a.closest('#syria-side, .syria-img-card')) return;
       var r = a.getBoundingClientRect();
       if (r.width < 60 || r.width > 340 || r.height < 30 || r.height > 84) return;
       if (r.top < 40 || r.top > 460) return;
@@ -978,7 +898,7 @@
     var candidates = document.querySelectorAll('#cnt div, #search div, #kO001e, .KZ8p5e');
     for (var i = 0; i < candidates.length && i < 400; i++) {
       var el = candidates[i];
-      if (el.closest('#syria-side, #syria-main-sections')) continue;
+      if (el.closest('#syria-side')) continue;
       var r = el.getBoundingClientRect();
       if (r.top < 40 || r.top > 460 || r.height < 34 || r.height > 110) continue;
       if (el.scrollWidth <= el.clientWidth + 40) continue;
@@ -1002,11 +922,11 @@
     var els = document.querySelectorAll('button, a, [role="button"], div[jsaction]');
     els.forEach(function (el) {
       if (el.dataset.syriaMore) return;
-      if (el.closest('#syria-side, #syria-main-sections')) return;
+      if (el.closest('#syria-side')) return;
       var text = (el.textContent || '').replace(/\s+/g, ' ').trim();
       if (!/^(mostra altre immagini|show more images|altre immagini)$/i.test(text)) return;
       var r = el.getBoundingClientRect();
-      if (r.width < 140 || r.width > 760 || r.height < 30 || r.height > 90) return;
+      if (r.width < 110 || r.width > 760 || r.height < 18 || r.height > 90) return;
       el.dataset.syriaMore = '1';
       moreDone = true;
       el.classList.add('syria-more-btn');
@@ -1033,7 +953,7 @@
     restyleKebabs();
   }
 
-  // Sezioni e M allineate alla barra vera (solo a init/resize, debounced)
+  // M e schede allineate alla barra vera (solo a init/resize, debounced)
   function positionChrome() {
     var bar = document.querySelector('.RNNXgb');
     var m = document.getElementById('syria-search-m');
@@ -1043,15 +963,11 @@
     m.style.left = (r.right + 14) + 'px';
     m.style.right = 'auto';
     m.style.top = (r.top + Math.max(0, (r.height - 46) / 2)) + 'px';
-    var main = document.getElementById('syria-main-sections');
-    if (main) { main.style.left = r.left + 'px'; main.style.top = Math.max(8, r.top - 56) + 'px'; }
-    var imgNav = document.getElementById('syria-images-link');
-    if (imgNav) { imgNav.style.left = r.left + 'px'; imgNav.style.top = (r.bottom + 12) + 'px'; }
     var side = document.getElementById('syria-side');
     if (side) {
       var cnt = document.getElementById('cnt');
       var top = cnt ? cnt.getBoundingClientRect().top + window.scrollY : 0;
-      side.style.top = Math.max(r.bottom + 64, Math.min(top, 190)) + 'px';
+      side.style.top = Math.max(r.bottom + 72, Math.min(top + 8, 210)) + 'px';
     }
   }
   var resizeTimer = null;
@@ -1070,7 +986,7 @@
     function check() {
       if (done) return;
       restyleKebabs();
-      var hadTabs = hideGoogleTabs();
+      var hadTabs = pruneGoogleTabs();
       if (!hadTabs) cleanChecks++; else cleanChecks=0;
       if (IS_IMAGES) tagImagePage();
       if (cleanChecks>=3 && (!IS_IMAGES || (imagesTagged && chipsTagged))) { done = true; stop(); return; }
@@ -1109,7 +1025,7 @@
   function initSyriaChrome() {
     document.body.appendChild(fileInput);
     addLogo();
-    addSections();
+    addSideCards();
     positionChrome();
     window.addEventListener('resize', onResize);
     var clean = function () { cleanupGoogleChrome(); positionChrome(); };

@@ -59,7 +59,7 @@
     "permissions": [
         "storage"
     ],
-    "version": "1.15",
+    "version": "1.16",
     "web_accessible_resources": [
         {
             "matches": [
