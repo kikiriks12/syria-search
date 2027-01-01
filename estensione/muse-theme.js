@@ -177,12 +177,33 @@
     }
   }
 
+  // La striscia nera sotto il composer: i contenitori che lo tengono
+  // devono essere trasparenti, solo la pillola resta in vetro.
+  function clearComposerAncestors() {
+    if (!document.body) return;
+    var fields = document.body.querySelectorAll('textarea,[contenteditable="true"]');
+    fields.forEach(function (field) {
+      var el = field.parentElement;
+      var depth = 0;
+      while (el && el !== document.body && depth < 6) {
+        var rect = el.getBoundingClientRect();
+        var isPill = el.classList.contains('syria-glass-strong');
+        if (!isPill && rect.height > 0 && rect.height < 220) {
+          el.classList.remove('syria-glass', 'syria-glass-btn');
+          el.classList.add('syria-clear');
+        }
+        el = el.parentElement;
+        depth++;
+      }
+    });
+  }
+
   var markTimer = null;
   function scheduleMark() {
     if (markTimer) return;
     markTimer = setTimeout(function () {
       markTimer = null;
-      try { markGlass(); } catch (e) {}
+      try { markGlass(); clearComposerAncestors(); } catch (e) {}
     }, 180);
   }
 
