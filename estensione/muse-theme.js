@@ -21,6 +21,7 @@
     '#syria-muse-overlay{position:fixed;inset:0;z-index:-1;contain:strict;background:rgba(6,10,16,.38);pointer-events:none}',
     // Contenitori strutturali: trasparenti, la foto si vede dietro
     'body>div,main,aside,nav,header,footer,section{background-color:transparent!important}',
+    '.syria-clear{background:transparent!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important}',
     // Riquadri in vetro: bolle, card, pannelli, menu, dialoghi
     '.syria-glass{background:rgba(16,26,38,.46)!important;background-color:rgba(16,26,38,.46)!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:0 6px 22px rgba(0,0,0,.26)!important;color:#eef2f8!important}',
     '.syria-glass-strong{background:rgba(13,24,36,.74)!important;background-color:rgba(13,24,36,.74)!important;border:1px solid rgba(255,255,255,.38)!important;box-shadow:0 8px 26px rgba(0,0,0,.34)!important;color:#fff!important}',
@@ -123,10 +124,17 @@
       if (el.closest && el.closest('#syria-muse-bg,#syria-muse-overlay')) continue;
       if (el.classList.contains('syria-glass') || el.classList.contains('syria-glass-strong') ||
           el.classList.contains('syria-glass-user') || el.classList.contains('syria-glass-rail') ||
-          el.classList.contains('syria-glass-btn')) continue;
+          el.classList.contains('syria-glass-btn') || el.classList.contains('syria-clear')) continue;
       var rect = el.getBoundingClientRect();
       if (rect.width < 44 || rect.height < 28) continue;
-      if (rect.width >= vw * 0.98 && rect.height >= vh * 0.98) continue; // root a tutto schermo
+      // Contenitori grandi opachi (root app, colonne chat): trasparenti,
+      // altrimenti coprono la foto anche se le bolle sono in vetro.
+      if (rect.width >= vw * 0.5 && rect.height >= vh * 0.5) {
+        var csBig = window.getComputedStyle(el);
+        var bgBig = parseRgb(csBig.backgroundColor);
+        if (bgBig && bgBig.a >= 0.82) el.classList.add('syria-clear');
+        continue;
+      }
       var cs = window.getComputedStyle(el);
       var bg = parseRgb(cs.backgroundColor);
       if (!bg || bg.a < 0.82) continue;
