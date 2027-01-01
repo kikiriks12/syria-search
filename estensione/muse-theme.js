@@ -18,7 +18,7 @@
     '#syria-muse-bg.fit-cover .img{background-size:cover}',
     '#syria-muse-bg.fit-cover .fill{display:none}',
     '#syria-muse-bg.fit-contain .img{background-size:contain}',
-    '#syria-muse-overlay{position:fixed;inset:0;z-index:-1;contain:strict;background:linear-gradient(180deg,rgba(6,10,16,.62) 0%,rgba(6,10,16,.10) 16%,rgba(6,10,16,.08) 76%,rgba(6,10,16,.72) 100%);pointer-events:none}',
+    '#syria-muse-overlay{position:fixed;inset:0;z-index:-1;contain:strict;background:linear-gradient(180deg,rgba(6,10,16,.62) 0%,rgba(6,10,16,.10) 16%,rgba(6,10,16,.06) 58%,rgba(6,10,16,.55) 82%,rgba(6,10,16,.94) 100%);pointer-events:none}',
     // Contenitori strutturali: trasparenti, la foto si vede dietro
     'body>div,main,aside,nav,header,footer,section{background-color:transparent!important}',
     '.syria-clear{background:transparent!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important}',
