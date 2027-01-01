@@ -23,11 +23,11 @@
     'body>div,main,aside,nav,header,footer,section{background-color:transparent!important}',
     '.syria-clear{background:transparent!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important}',
     // Riquadri in vetro: bolle, card, pannelli, menu, dialoghi
-    '.syria-glass{background:rgba(16,26,38,.46)!important;background-color:rgba(16,26,38,.46)!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:0 6px 22px rgba(0,0,0,.26)!important;color:#eef2f8!important}',
+    '.syria-glass{background:rgba(10,16,24,.70)!important;background-color:rgba(10,16,24,.70)!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:0 6px 22px rgba(0,0,0,.26)!important;color:#eef2f8!important}',
     '.syria-glass-strong{background:rgba(13,24,36,.74)!important;background-color:rgba(13,24,36,.74)!important;border:1px solid rgba(255,255,255,.38)!important;box-shadow:0 8px 26px rgba(0,0,0,.34)!important;color:#fff!important}',
-    '.syria-glass-user{background:rgba(120,64,32,.52)!important;background-color:rgba(120,64,32,.52)!important;border:1px solid rgba(255,190,140,.38)!important;box-shadow:0 6px 22px rgba(0,0,0,.26)!important;color:#fff!important}',
+    '.syria-glass-user{background:rgba(196,116,64,.38)!important;background-color:rgba(196,116,64,.38)!important;border:1px solid rgba(255,190,140,.38)!important;box-shadow:0 6px 22px rgba(0,0,0,.26)!important;color:#fff!important}',
     '.syria-glass-rail{background:rgba(10,18,28,.52)!important;background-color:rgba(10,18,28,.52)!important;border-right:1px solid rgba(255,255,255,.18)!important;color:#eef2f8!important}',
-    'div[class*="rounded"][class*="bg-"],section[class*="rounded"][class*="bg-"],article[class*="rounded"][class*="bg-"]{background:rgba(16,26,38,.46)!important;background-color:rgba(16,26,38,.46)!important;border:1px solid rgba(255,255,255,.24)!important;color:#eef2f8!important}',
+    'div[class*="rounded"][class*="bg-"],section[class*="rounded"][class*="bg-"],article[class*="rounded"][class*="bg-"]{background:rgba(10,16,24,.70)!important;background-color:rgba(10,16,24,.70)!important;border:1px solid rgba(255,255,255,.24)!important;color:#eef2f8!important}',
     // Pulsanti e pillole: vetro leggero, hover piu chiaro
     'button,[role="button"]{color:#eef2f8}',
     '.syria-glass-btn{background:rgba(255,255,255,.13)!important;background-color:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.26)!important;color:#eef2f8!important;box-shadow:none!important}',
