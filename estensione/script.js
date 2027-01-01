@@ -121,7 +121,8 @@ function updateTime() {
   const now = new Date();
   const hours = String(now.getHours()).padStart(2, '0');
   const minutes = String(now.getMinutes()).padStart(2, '0');
-  clockEl.textContent = `${hours}:${minutes}`;
+  const seconds = String(now.getSeconds()).padStart(2, '0');
+  clockEl.textContent = `${hours}:${minutes}:${seconds}`;
 
   let saluto = 'Buonasera';
   if (now.getHours() < 12) saluto = 'Buongiorno';

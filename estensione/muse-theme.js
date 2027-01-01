@@ -23,14 +23,14 @@
     'body>div,main,aside,nav,header,footer,section{background-color:transparent!important}',
     '.syria-clear{background:transparent!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important}',
     // Riquadri in vetro: bolle, card, pannelli, menu, dialoghi
-    '.syria-glass{background:rgba(10,16,24,.70)!important;background-color:rgba(10,16,24,.70)!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:0 6px 22px rgba(0,0,0,.26)!important;color:#eef2f8!important}',
-    '.syria-glass-strong{background:rgba(13,24,36,.74)!important;background-color:rgba(13,24,36,.74)!important;border:1px solid rgba(255,255,255,.38)!important;box-shadow:0 8px 26px rgba(0,0,0,.34)!important;color:#fff!important}',
-    '.syria-glass-user{background:rgba(196,116,64,.38)!important;background-color:rgba(196,116,64,.38)!important;border:1px solid rgba(255,190,140,.38)!important;box-shadow:0 6px 22px rgba(0,0,0,.26)!important;color:#fff!important}',
-    '.syria-glass-rail{background:rgba(10,18,28,.52)!important;background-color:rgba(10,18,28,.52)!important;border-right:1px solid rgba(255,255,255,.18)!important;color:#eef2f8!important}',
-    'div[class*="rounded"][class*="bg-"],section[class*="rounded"][class*="bg-"],article[class*="rounded"][class*="bg-"]{background:rgba(10,16,24,.70)!important;background-color:rgba(10,16,24,.70)!important;border:1px solid rgba(255,255,255,.24)!important;color:#eef2f8!important}',
+    '.syria-glass{background:rgba(10,16,24,.70)!important;background-color:rgba(10,16,24,.70)!important;border:1px solid rgba(255,255,255,.24)!important;box-shadow:0 6px 22px rgba(0,0,0,.26)!important;color:#eef2f8!important;backdrop-filter:blur(20px) saturate(1.35)!important;-webkit-backdrop-filter:blur(20px) saturate(1.35)!important}',
+    '.syria-glass-strong{background:rgba(13,24,36,.74)!important;background-color:rgba(13,24,36,.74)!important;border:1px solid rgba(255,255,255,.38)!important;box-shadow:0 8px 26px rgba(0,0,0,.34)!important;color:#fff!important;backdrop-filter:blur(22px) saturate(1.35)!important;-webkit-backdrop-filter:blur(22px) saturate(1.35)!important}',
+    '.syria-glass-user{background:rgba(255,196,150,.16)!important;background-color:rgba(255,196,150,.16)!important;border:1px solid rgba(255,214,178,.45)!important;box-shadow:0 6px 22px rgba(0,0,0,.20)!important;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.55);backdrop-filter:blur(24px) saturate(1.45)!important;-webkit-backdrop-filter:blur(24px) saturate(1.45)!important}',
+    '.syria-glass-rail{background:rgba(10,18,28,.52)!important;background-color:rgba(10,18,28,.52)!important;border-right:1px solid rgba(255,255,255,.18)!important;color:#eef2f8!important;backdrop-filter:blur(20px) saturate(1.3)!important;-webkit-backdrop-filter:blur(20px) saturate(1.3)!important}',
+    'div[class*="rounded"][class*="bg-"]:not(.syria-glass-user),section[class*="rounded"][class*="bg-"]:not(.syria-glass-user),article[class*="rounded"][class*="bg-"]:not(.syria-glass-user){background:rgba(10,16,24,.70)!important;background-color:rgba(10,16,24,.70)!important;border:1px solid rgba(255,255,255,.24)!important;color:#eef2f8!important;backdrop-filter:blur(20px) saturate(1.35)!important;-webkit-backdrop-filter:blur(20px) saturate(1.35)!important}',
     // Pulsanti e pillole: vetro leggero, hover piu chiaro
     'button,[role="button"]{color:#eef2f8}',
-    '.syria-glass-btn{background:rgba(255,255,255,.13)!important;background-color:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.26)!important;color:#eef2f8!important;box-shadow:none!important}',
+    '.syria-glass-btn{background:rgba(255,255,255,.13)!important;background-color:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.26)!important;color:#eef2f8!important;box-shadow:none!important;backdrop-filter:blur(14px) saturate(1.3)!important;-webkit-backdrop-filter:blur(14px) saturate(1.3)!important}',
     '.syria-glass-btn:hover{background:rgba(255,255,255,.22)!important;background-color:rgba(255,255,255,.22)!important;color:#fff!important}',
     // Composer e campi: vetro forte, testo bianco, placeholder leggibile
     'textarea,input,[contenteditable="true"]{background:transparent!important;color:#fff!important;caret-color:#8ab4f8!important}',
@@ -88,11 +88,28 @@
     host.prepend(bg);
   }
 
+  var bgSwapToken = 0;
+  function buildBackgroundPreloaded(cfg) {
+    var urls = (cfg && Array.isArray(cfg.urls)) ? cfg.urls.filter(Boolean) : [];
+    if (!urls.length) { buildBackground(cfg); return; }
+    var token = ++bgSwapToken;
+    var pending = urls.length;
+    var done = function () {
+      if (token !== bgSwapToken) return;
+      if (--pending <= 0) buildBackground(cfg);
+    };
+    urls.forEach(function (u) {
+      var im = new Image();
+      im.onload = done; im.onerror = done; im.src = u;
+    });
+    setTimeout(function () { if (token === bgSwapToken) buildBackground(cfg); }, 2500);
+  }
+
   function readAndBuild() {
     try {
       if (window.chrome && chrome.storage && chrome.storage.local) {
         chrome.storage.local.get('syria_search_bg', function (data) {
-          buildBackground(data && data.syria_search_bg);
+          buildBackgroundPreloaded(data && data.syria_search_bg);
         });
         return;
       }
@@ -186,7 +203,7 @@
     if (window.chrome && chrome.storage && chrome.storage.onChanged) {
       chrome.storage.onChanged.addListener(function (changes, area) {
         if (area === 'local' && changes.syria_search_bg) {
-          buildBackground(changes.syria_search_bg.newValue);
+          buildBackgroundPreloaded(changes.syria_search_bg.newValue);
         }
       });
     }
