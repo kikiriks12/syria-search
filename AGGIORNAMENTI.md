@@ -11,7 +11,7 @@ con `Aggiorna-Syria.bat` senza scaricare zip dalla chat.
 2. Copia i file testuali aggiornati in
    `~/workspace/syria-search-repo/estensione/`:
    `manifest.json`, `newtab.html`, `style.css`, `script.js`, `background.js`,
-   `lucide-icons.js`, `muse-autosend.js`, `syria-search-theme.js`,
+   `lucide-icons.js`, `muse-autosend.js`, `muse-theme.js`, `syria-search-theme.js`,
    `ICONS-LICENSE.txt`.
 3. Se le immagini PNG cambiano, ricodificale in
    `~/workspace/syria-search-repo/estensione/assets-b64/<nome>.png.b64`
