@@ -27,6 +27,7 @@
         },
         {
             "js": [
+                "lucide-icons.js",
                 "syria-search-theme.js"
             ],
             "matches": [
@@ -35,10 +36,10 @@
                 "https://www.google.it/search*",
                 "https://google.it/search*"
             ],
-            "run_at": "document_idle"
+            "run_at": "document_start"
         }
     ],
-    "description": "Nuova scheda personalizzabile e Syria Search LITE: risultati Google leggeri, AI Mode e M blu verso Muse.",
+    "description": "Nuova scheda personalizzabile e Syria Search: cerca su Google vestito a tema tuo.",
     "host_permissions": [
         "https://suggestqueries.google.com/*",
         "https://muse.ai/*",
@@ -46,7 +47,10 @@
         "https://www.google.com/search*",
         "https://google.com/search*",
         "https://www.google.it/search*",
-        "https://google.it/search*"
+        "https://google.it/search*",
+        "https://lens.google.com/*",
+        "https://news.google.com/*",
+        "https://nominatim.openstreetmap.org/*"
     ],
     "icons": {
         "128": "muse-m-icon.png"
@@ -56,7 +60,7 @@
     "permissions": [
         "storage"
     ],
-    "version": "1.26",
+    "version": "1.27",
     "web_accessible_resources": [
         {
             "matches": [
@@ -66,8 +70,12 @@
                 "https://google.it/*"
             ],
             "resources": [
-                "muse-m.png"
+                "muse-m.png",
+                "newtab.html"
             ]
         }
-    ]
+    ],
+    "background": {
+        "service_worker": "background.js"
+    }
 }
