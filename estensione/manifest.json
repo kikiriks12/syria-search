@@ -16,7 +16,6 @@
     "content_scripts": [
         {
             "js": [
-                "muse-theme.js",
                 "muse-autosend.js"
             ],
             "matches": [
@@ -60,7 +59,7 @@
     "permissions": [
         "storage"
     ],
-    "version": "1.27",
+    "version": "1.28",
     "web_accessible_resources": [
         {
             "matches": [
